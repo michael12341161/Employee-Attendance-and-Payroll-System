@@ -1,0 +1,80 @@
+.hot-toast-stack {
+  position: fixed;
+  z-index: 100000;
+  inset-block-start: max(.75rem, env(safe-area-inset-top));
+  inset-inline-end: max(.75rem, env(safe-area-inset-right));
+  display: grid;
+  gap: .625rem;
+  inline-size: min(23rem, calc(100% - 1.5rem));
+  pointer-events: none;
+}
+
+.hot-toast {
+  --toast-color: #1e40af;
+  --toast-icon-bg: #dbeafe;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: .625rem;
+  padding: .75rem;
+  border: 1px solid #d9e2ee;
+  border-inline-start: 3px solid var(--toast-color);
+  border-radius: .75rem;
+  color: #203046;
+  background: #fff;
+  box-shadow: 0 6px 20px #0f172a26;
+  font: .875rem/1.4 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+.hot-toast[data-variant="success"] { --toast-color: #166534; --toast-icon-bg: #dcfce7; }
+.hot-toast[data-variant="warning"] { --toast-color: #92400e; --toast-icon-bg: #fef3c7; }
+.hot-toast[data-variant="error"] { --toast-color: #991b1b; --toast-icon-bg: #fee2e2; }
+
+.hot-toast-icon {
+  display: grid;
+  place-items: center;
+  inline-size: 1.625rem;
+  block-size: 1.625rem;
+  border-radius: 50%;
+  color: var(--toast-color);
+  background: var(--toast-icon-bg);
+  font-weight: 700;
+}
+
+.hot-toast-label { display: block; color: var(--toast-color); }
+
+.hot-toast-close {
+  display: grid;
+  place-items: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: .375rem;
+  background: transparent;
+  color: #475569;
+  font: 1.25rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.hot-toast-close:hover { background: #eef2f7; }
+.hot-toast-close:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+
+.hot-toast-announcer {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hot-toast { animation: hot-toast-enter 160ms ease-out; }
+  @keyframes hot-toast-enter {
+    from { opacity: 0; transform: translateY(-.5rem); }
+  }
+}

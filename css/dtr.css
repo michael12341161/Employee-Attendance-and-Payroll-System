@@ -1,0 +1,90 @@
+.dtr-dialog {
+  box-sizing: border-box;
+  width: min(56rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: 92vh;
+  max-height: 92dvh;
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #17263c;
+}
+
+.dtr-dialog::backdrop { background: #0f172a80; }
+
+.dtr-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid #cbd5e1;
+  background: white;
+}
+
+.dtr-toolbar h2 { font-weight: 700; }
+
+.dtr-toolbar button:disabled { opacity: .55; }
+
+.dtr-document {
+  color: #17263c;
+  font: .875rem/1.4 system-ui, sans-serif;
+}
+
+.dtr-month + .dtr-month { margin-top: 1.75rem; }
+.dtr-heading { text-align: center; }
+.dtr-heading p { margin: .125rem 0; }
+.dtr-month h3 { margin: .25rem 0; font-size: 1.125rem; font-weight: 700; }
+
+.dtr-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .5rem 1rem;
+  margin: .875rem 0;
+}
+
+.dtr-meta dt { font-size: .75rem; color: #475569; }
+.dtr-meta dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.dtr-table-scroll { overflow-x: auto; }
+
+.dtr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.dtr-table th,
+.dtr-table td {
+  border: 1px solid #94a3b8;
+  padding: .25rem .375rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.dtr-table thead,
+.dtr-table tfoot { background: #eef2f7; }
+
+.dtr-status { text-transform: capitalize; }
+.dtr-note { margin-top: .5rem; color: #475569; }
+
+.dtr-signatures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.dtr-signatures span { border-top: 1px solid currentColor; padding-top: .25rem; text-align: center; }
+.dtr-print-frame { position: fixed; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none; }
+
+@media print {
+  @page { margin: 12mm; }
+  .dtr-document { font-size: 9pt; }
+  .dtr-month + .dtr-month { break-before: page; margin-top: 0; }
+  .dtr-table-scroll { overflow: visible; }
+  .dtr-table tr, .dtr-signatures { break-inside: avoid; }
+}
