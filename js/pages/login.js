@@ -3,6 +3,18 @@ import { syncCompanyLogo } from '../shared/company-logo.js';
 import { showToast } from '../shared/toast.js';
 import { baseApiUrl } from '../shared/api.js';
 
+const dashboardByRole = {
+  admin: 'admin/admin.html',
+  hr: 'hr/hr.html',
+  manager: 'manager.html',
+  employee: 'employee.html'
+};
+
+function openDashboard(role) {
+  const dashboard = Object.hasOwn(dashboardByRole, role) ? dashboardByRole[role] : dashboardByRole.admin;
+  location.href = `/intro/master/${dashboard}#dashboard`;
+}
+
 /**
  * GLOBAL API BASE URL CONFIGURATION
  * Sets up the base URL for authentication API calls
@@ -31,7 +43,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   try {
     const res = await axios.get(`${baseApiUrl}/auth.php`, { params: { operation: 'me' }, withCredentials: true });
     if (res.data && res.data.authenticated) {
-      location.href = '/intro/master/admin/admin.html#dashboard';
+      openDashboard(res.data.user?.role);
       return;
     }
   } catch {}
@@ -173,15 +185,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           showConfirmButton: false,
         });
 
-        if (role === 'hr') {
-          location.href = '/intro/master/hr/hr.html#dashboard';
-        } else if (role === 'manager') {
-          location.href = '/intro/master/manager.html#dashboard';
-        } else if (role === 'employee') {
-          location.href = '/intro/master/employee.html#dashboard';
-        } else {
-          location.href = '/intro/master/admin/admin.html#dashboard';
-        }
+        openDashboard(role);
       } else {
         // Show detailed lockout/attempt notifications
         const d = res.data || {};

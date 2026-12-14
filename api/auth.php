@@ -57,10 +57,10 @@
       echo login($conn, $json);
       break;
     case 'me':
-      echo me();
+      echo me($conn);
       break;
     case 'logout':
-      echo logout();
+      echo logout($conn);
       break;
     case 'updateProfile':
       echo auditTransaction($conn, 'auth.updateProfile', updateProfile($conn, $json), $json);
@@ -594,10 +594,9 @@
     return json_encode(['success' => 0, 'message' => 'Invalid username or password']);
   }
 
-  function me(){
+  function me($conn){
     if (isset($_SESSION['user_id'])){
       // Enforce session timeout and refresh activity timestamp
-      include 'connection-pdo.php';
       $info = checkAndRefreshSession($conn);
       if ($info['expired']) {
         return json_encode(['authenticated' => false, 'session_expired' => true, 'timeout_minutes' => $info['timeout_minutes']]);
@@ -634,10 +633,9 @@
     return json_encode(['authenticated' => false]);
   }
 
-  function logout(){
+  function logout($conn){
     // Log the logout activity
     try {
-      include 'connection-pdo.php';
       if (isset($_SESSION['user_id'])) auditTransaction($conn, 'logout', true);
     } catch (Exception $e) {
       // Ignore logging errors
