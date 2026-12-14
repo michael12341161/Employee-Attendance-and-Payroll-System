@@ -1,5 +1,5 @@
 import { showToast } from '../shared/toast.js';
-import { createScanWarningGuard, runAttendanceScan } from '../shared/attendance-scan-cooldown.js';
+import { createScanRepeatGuard, runAttendanceScan } from '../shared/attendance-scan-cooldown.js';
 import { enableAttendanceScanSound, playAttendanceScanChime } from '../shared/attendance-scan-sound.js?v=2';
 /**
  * QR CODE ATTENDANCE SCANNER
@@ -35,7 +35,8 @@ const CONFIG = {
 let html5QrCode = null;
 let currentCameraId = null;
 let isScanning = false;
-let shouldShowScanWarning = createScanWarningGuard();
+let shouldProcessScan = createScanRepeatGuard();
+let shouldShowScanWarning = createScanRepeatGuard();
 let statusTimer;
 
 /**
@@ -485,6 +486,8 @@ function addRecentScan({ code, mode, ok, message }) {
  * Provides audio/visual feedback and updates recent scan history
  */
 async function handleScan(rawText) {
+  if (!shouldProcessScan(rawText)) return;
+
   const parsed = parsePayload(rawText);
   const code = parseInt(parsed.employee_code, 10);
   const mode = getMode();
@@ -505,7 +508,7 @@ async function handleScan(rawText) {
     if (shouldShowScanWarning(code, blocked)) setStatus(blocked, 'text-amber-600', 4000);
     return;
   }
-  shouldShowScanWarning = createScanWarningGuard();
+  shouldShowScanWarning = createScanRepeatGuard();
   if (result.ok) void playAttendanceScanChime();
 
   // Try to get employee name for better feedback
@@ -656,7 +659,8 @@ async function stopScanner() {
     await html5QrCode.clear();
   } catch (e) { /* ignore */ }
   isScanning = false;
-  shouldShowScanWarning = createScanWarningGuard();
+  shouldProcessScan = createScanRepeatGuard();
+  shouldShowScanWarning = createScanRepeatGuard();
   setStatus('Scanner stopped.');
 }
 

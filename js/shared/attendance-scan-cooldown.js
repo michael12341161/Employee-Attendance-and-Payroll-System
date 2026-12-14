@@ -29,14 +29,15 @@ export async function runAttendanceScan(employeeId, record, isSuccessful) {
   }
 }
 
-export function createScanWarningGuard() {
+export function createScanRepeatGuard() {
   let lastCode;
   let lastMessage;
   let lastSeen = -Infinity;
 
-  return (code, message) => {
+  return (code, message, canProcess = true) => {
     const now = Date.now();
     const repeated = code === lastCode && message === lastMessage && now - lastSeen < 1000;
+    if (!repeated && !canProcess) return false;
     lastCode = code;
     lastMessage = message;
     lastSeen = now;

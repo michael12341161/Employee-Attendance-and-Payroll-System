@@ -1,6 +1,6 @@
 import { showToast } from '../shared/toast.js';
 import { employeeNameHtml } from '../shared/employee-name.js';
-import { createScanWarningGuard, runAttendanceScan } from '../shared/attendance-scan-cooldown.js';
+import { createScanRepeatGuard, runAttendanceScan } from '../shared/attendance-scan-cooldown.js';
 import { enableAttendanceScanSound, playAttendanceScanChime } from '../shared/attendance-scan-sound.js?v=2';
 /**
  * RENDER ATTENDANCE MANAGEMENT INTERFACE
@@ -418,11 +418,10 @@ export async function render() {
       const isLate = compareTimesHHMM(nowTime, SHIFT_START) > 0;
       const statusVal = isLate ? 'late' : 'present';
 
-      // If employee is on approved leave today, block attendance and show leave message
+      // The scanner displays the leave warning with the employee's name.
       try {
         const onLeave = await hasApprovedLeaveForDate(employeeId, date);
         if (onLeave) {
-          if (feedback) setFeedback(feedback, 'warning', 'You are on leave today, so you cannot record attendance.');
           return 'onleave';
         }
       } catch {}
@@ -537,7 +536,6 @@ export async function render() {
     } catch (e) {
       try {
         if (e && e.response && e.response.status === 409) {
-          if (feedback) setFeedback(feedback, 'warning', 'You are on leave today, so you cannot record attendance.');
           return 'onleave';
         }
       } catch {}
@@ -564,9 +562,10 @@ export async function render() {
       qrScanner = new window.Html5Qrcode(readerId);
       isScanning = true;
       if (feedback) setFeedback(feedback, 'info', 'Point the camera at the QR code');
-      const shouldShowScanWarning = createScanWarningGuard();
+      const shouldProcessScan = createScanRepeatGuard();
+      const shouldShowScanWarning = createScanRepeatGuard();
       const onScanSuccess = async (decodedText) => {
-        if (scanningBusy) return;
+        if (!shouldProcessScan(decodedText, undefined, !scanningBusy)) return;
         scanningBusy = true;
         try {
           let eid = null;
