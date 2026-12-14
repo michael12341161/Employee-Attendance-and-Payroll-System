@@ -1,20 +1,15 @@
 <?php
-// Email Configuration for Password Reset
-// Update these values with your Gmail credentials
 
-// Gmail SMTP Settings
-define('SMTP_HOST', 'smtp.gmail.com');
-define('SMTP_PORT', 587);
-define('SMTP_USERNAME', 'nacayamjay@gmail.com'); // Your Gmail address
-define('SMTP_PASSWORD', 'bixm mswc pyrl mnsm'); // Your Gmail app password
-define('SMTP_FROM_EMAIL', 'nacayamjay@gmail.com'); // Your Gmail address
-define('SMTP_FROM_NAME', 'Attendance System'); // Company/System name
+require_once __DIR__ . '/server-config.php';
 
-// Email Settings
-define('EMAIL_SUBJECT', 'Password Reset Code');
+$mailConfig = $introConfig['mail'] ?? [];
+define('SMTP_HOST', $mailConfig['host'] ?? 'smtp.gmail.com');
+define('SMTP_PORT', (int)($mailConfig['port'] ?? 587));
+define('SMTP_USERNAME', $mailConfig['username'] ?? '');
+define('SMTP_PASSWORD', $mailConfig['password'] ?? '');
+define('SMTP_FROM_EMAIL', $mailConfig['from_email'] ?? SMTP_USERNAME);
+define('SMTP_FROM_NAME', $mailConfig['from_name'] ?? 'Unitop');
+define('EMAIL_SUBJECT', $mailConfig['subject'] ?? 'Password reset code');
 define('CODE_EXPIRY_MINUTES', 15);
-
-// Security Settings
 define('MAX_RESET_ATTEMPTS', 3);
 define('RATE_LIMIT_HOURS', 1);
-?>

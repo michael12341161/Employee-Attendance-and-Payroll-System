@@ -1,0 +1,8 @@
+Options -Indexes
+RewriteEngine On
+RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,NC]
+RewriteRule "^backups(?:/|$)" - [F,NC]
+
+<FilesMatch "(?i)(\.(?:sql|sqlite3?|dump|bak|old|log|ini|key|pem|p12|pfx)(?:\..*)?$|^(?:connection-pdo|email-config|server-config)\.php$)">
+    Require all denied
+</FilesMatch>

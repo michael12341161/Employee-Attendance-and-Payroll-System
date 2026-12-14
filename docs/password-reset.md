@@ -25,7 +25,7 @@ This system allows users to reset their passwords using a 6-digit code sent via 
 # Download PHPMailer to your project root
 # Extract and ensure the folder structure is:
 # /your-project/
-# ├── phpmailer-master/
+# ├── PHPMailer-master/
 # │   └── src/
 # │       ├── Exception.php
 # │       ├── PHPMailer.php
@@ -41,14 +41,7 @@ This system allows users to reset their passwords using a 6-digit code sent via 
    - Copy the 16-character password
 
 ### 3. Update Email Configuration
-Edit `api/email-config.php`:
-```php
-// Replace these values with your actual Gmail credentials
-define('SMTP_USERNAME', 'your-actual-email@gmail.com');
-define('SMTP_PASSWORD', 'your-16-char-app-password');
-define('SMTP_FROM_EMAIL', 'your-actual-email@gmail.com');
-define('SMTP_FROM_NAME', 'Your Actual Company Name');
-```
+Set the Gmail account and app password in the `mail` section of the [private server configuration](../README.md#private-server-configuration). Store the configuration outside Apache's document root.
 
 ### 4. Database Setup
 Run the updated `database.sql` to add the new fields:
@@ -95,7 +88,7 @@ ADD COLUMN reset_code_expires DATETIME DEFAULT NULL;
 │   ├── auth.php (updated with new operations)
 │   ├── email-config.php (new email configuration)
 │   └── connection-pdo.php (existing)
-└── phpmailer-master/ (PHPMailer library)
+└── PHPMailer-master/ (PHPMailer library)
 ```
 
 ## Testing

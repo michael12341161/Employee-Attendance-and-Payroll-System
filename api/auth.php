@@ -897,11 +897,16 @@
   }
 
   function sendResetCodeEmail($email, $code, $username) {
+    if (SMTP_USERNAME === '' || SMTP_PASSWORD === '' || SMTP_FROM_EMAIL === '') {
+      error_log('Intro password reset mail is not configured.');
+      return false;
+    }
+
     try {
       // Include PHPMailer
-      require_once '../phpmailer-master/src/Exception.php';
-      require_once '../phpmailer-master/src/PHPMailer.php';
-      require_once '../phpmailer-master/src/SMTP.php';
+      require_once __DIR__ . '/../PHPMailer-master/src/Exception.php';
+      require_once __DIR__ . '/../PHPMailer-master/src/PHPMailer.php';
+      require_once __DIR__ . '/../PHPMailer-master/src/SMTP.php';
       
       $mail = new PHPMailer\PHPMailer\PHPMailer(true);
       

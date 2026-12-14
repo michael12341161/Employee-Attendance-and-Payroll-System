@@ -25,8 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 }
 
 // Settings
-$BACKUP_DIR = __DIR__ . '/../backups';
-if (!is_dir($BACKUP_DIR)) { @mkdir($BACKUP_DIR, 0777, true); }
+$BACKUP_DIR = $introPrivateDirectory . '/backups';
+if (!is_dir($BACKUP_DIR)) { @mkdir($BACKUP_DIR, 0700, true); }
 
 switch ($operation) {
   case 'listBackups':
